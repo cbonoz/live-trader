@@ -1,0 +1,74 @@
+{
+  "modelKey": "gbm_v1",
+  "modelVersion": "gbm_v1.1.0+20261224.ae18ca2a",
+  "assetClass": "us_equity",
+  "interval": "1m",
+  "horizonMinutes": 5,
+  "champion": false,
+  "promotionRule": "candidate beats baseline on Brier score AND pinball loss out-of-sample with 80% interval coverage in [0.75, 0.85]",
+  "candidate": {
+    "sampleSize": 505,
+    "brierScore": 0.27430913562766823,
+    "directionAccuracy": 0.497029702970297,
+    "pinballLoss": 0.0004624044787873368,
+    "intervalCoverage": 0.8277227722772277,
+    "medianAbsoluteErrorBps": 11.340376404737277
+  },
+  "candidatePairedWithBaseline": {
+    "sampleSize": 505,
+    "brierScore": 0.27430913562766823,
+    "directionAccuracy": 0.497029702970297,
+    "pinballLoss": 0.0004624044787873368,
+    "intervalCoverage": 0.8277227722772277,
+    "medianAbsoluteErrorBps": 11.340376404737277
+  },
+  "baseline": {
+    "sampleSize": 505,
+    "brierScore": 0.2494065315009144,
+    "directionAccuracy": 0.5485148514851486,
+    "pinballLoss": 0.00045875308506761084,
+    "intervalCoverage": 0.80990099009901,
+    "medianAbsoluteErrorBps": 11.419020680116798
+  },
+  "conformalDelta": 6.269701268440661e-05,
+  "split": {
+    "kind": "time-ordered walk-forward with purge gap",
+    "purgeGapRows": 5,
+    "trainRows": 1527,
+    "calibrationRows": 504,
+    "testRows": 505,
+    "firstTestTimestamp": 1798125400000,
+    "lastTestTimestamp": 1798155640000
+  },
+  "featureSchemaVersion": "v1",
+  "featureNames": [
+    "ret_1",
+    "ret_3",
+    "ret_5",
+    "ret_10",
+    "ret_20",
+    "close_vs_sma20_atr",
+    "close_vs_sma50_atr",
+    "rsi_14",
+    "macd_hist_norm",
+    "atr_pct_14",
+    "realized_vol_20",
+    "bollinger_pct_b",
+    "bollinger_bandwidth",
+    "volume_z_20",
+    "obv_slope_10",
+    "high_low_atr",
+    "adx_14",
+    "log_volume"
+  ],
+  "trainingCutoff": 1798094500000,
+  "artifact": {
+    "path": "../../docs/model-cards/artifacts/us_equity_1m_5m.joblib",
+    "sha256": "32d443ca5d87deee7ccbbbc00c54cad5dfcd239e3373aebb8624e992ee8446af"
+  },
+  "data": {
+    "source": "provided_bars",
+    "rows": 2600,
+    "note": "Labels are future simple returns; features strictly causal; synthetic data clearly labeled in model card."
+  }
+}

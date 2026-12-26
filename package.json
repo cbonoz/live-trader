@@ -1,0 +1,32 @@
+{
+  "name": "livetrader",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run scripts/dev.ts",
+    "dev:server": "bun --watch apps/server/src/index.ts",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "start": "bun apps/server/src/index.ts",
+    "typecheck": "bun run --filter '*' typecheck && tsc -p tsconfig.scripts.json --noEmit",
+    "lint": "oxlint apps packages scripts --ignore-pattern 'dist' --ignore-pattern 'node_modules'",
+    "test": "bun test --timeout 30000 --max-concurrency=1 packages apps/server/src",
+    "test:e2e": "bun run --cwd apps/web test:e2e",
+    "test:ml": "cd services/ml && uv run pytest -q",
+    "db:generate": "bun run --cwd apps/server db:generate",
+    "db:migrate": "bun run --cwd apps/server db:migrate",
+    "smoke": "bun run scripts/smoke.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.5",
+    "drizzle-kit": "^0.31.11",
+    "oxlint": "^1.50.0",
+    "typescript": "^7.1.2",
+    "fast-check": "^5.0.1"
+  }
+}

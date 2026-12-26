@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+data
+.env
+.env.*
+!.env.example
+apps/web/dist
+services/ml/.venv
+services/ml/__pycache__
+**/__pycache__
+.pytest_cache
+test-results
+playwright-report
+docs/model-cards/artifacts/*.joblib
+*.log
+.DS_Store

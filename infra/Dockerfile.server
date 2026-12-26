@@ -1,0 +1,27 @@
+# LiveTrader server + built web SPA in one Bun image (Demo Mode works with no vendor keys).
+FROM oven/bun:1.3
+
+WORKDIR /app
+
+COPY package.json bun.lock tsconfig.base.json ./
+COPY apps/server/package.json apps/server/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/indicators/package.json packages/indicators/package.json
+COPY packages/forecast-narrative/package.json packages/forecast-narrative/package.json
+COPY packages/chart/package.json packages/chart/package.json
+
+RUN bun install --frozen-lockfile
+
+COPY apps apps
+COPY packages packages
+COPY scripts scripts
+COPY docs/model-cards docs/model-cards
+
+RUN bun run build
+
+ENV NODE_ENV=production
+EXPOSE 4310
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 CMD bun -e "fetch('http://127.0.0.1:4310/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["bun", "apps/server/src/index.ts"]

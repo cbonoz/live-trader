@@ -1,0 +1,28 @@
+{
+  "name": "@livetrader/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun src/db/migrate.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@elysiajs/static": "^1.4.12",
+    "@livetrader/contracts": "workspace:*",
+    "@livetrader/forecast-narrative": "workspace:*",
+    "@livetrader/indicators": "workspace:*",
+    "big.js": "^7.0.1",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "^1.4.34",
+    "postgres": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/big.js": "^6.2.2"
+  }
+}

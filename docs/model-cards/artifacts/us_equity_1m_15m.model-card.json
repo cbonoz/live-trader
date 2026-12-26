@@ -1,0 +1,49 @@
+{
+  "modelVersion": "gbm_v1.1.0+20261224.b27ed397",
+  "modelKey": "gbm_v1",
+  "assetClass": "us_equity",
+  "interval": "1m",
+  "horizonMinutes": 15,
+  "status": "candidate",
+  "promoted": false,
+  "championRule": "Beat baseline out-of-sample on Brier score AND pinball loss with 80% interval coverage in [0.75, 0.85].",
+  "description": "Candidate: gradient-boosted classifier for P(return > 0) plus three gradient-boosted quantile regressors (p10/p50/p90, pinball loss) and calibration-slice conformal widening; causal features only, no raw price levels.",
+  "featureSchemaVersion": "v1",
+  "trainingCutoff": 1798094140000,
+  "sampleSize": 1521,
+  "candidateMetrics": {
+    "sampleSize": 493,
+    "brierScore": 0.2937940627395697,
+    "directionAccuracy": 0.5212981744421906,
+    "pinballLoss": 0.0008688771245256451,
+    "intervalCoverage": 0.8032454361054767,
+    "medianAbsoluteErrorBps": 21.57034590144
+  },
+  "baselineMetrics": {
+    "sampleSize": 493,
+    "brierScore": 0.2532964478847095,
+    "directionAccuracy": 0.5598377281947262,
+    "pinballLoss": 0.0007928896747694631,
+    "intervalCoverage": 0.845841784989858,
+    "medianAbsoluteErrorBps": 23.697227802141896
+  },
+  "pairedCandidateMetrics": {
+    "sampleSize": 493,
+    "brierScore": 0.2937940627395697,
+    "directionAccuracy": 0.5212981744421906,
+    "pinballLoss": 0.0008688771245256451,
+    "intervalCoverage": 0.8032454361054767,
+    "medianAbsoluteErrorBps": 21.57034590144
+  },
+  "artifact": {
+    "path": "../../docs/model-cards/artifacts/us_equity_1m_15m.joblib",
+    "sha256": "dc550c8364c70ee1a83e03edf9316dd85d5648e6884a19b5f2a311f037b95efe"
+  },
+  "limitations": [
+    "Trained on historical final bars only; regime shifts, news, halts, and liquidity changes are not anticipated.",
+    "Equity training excludes overnight gaps; horizon rows that would cross a session close must be purged by the data pipeline.",
+    "Synthetic demo data produces synthetic metrics and does not demonstrate real-market performance.",
+    "If the champion rule is not met, the server serves the transparent baseline instead; promotion is explicit and logged.",
+    "Expected return shown by the sidecar uses the median (p50) return; the classifier probability is the primary direction estimate."
+  ]
+}

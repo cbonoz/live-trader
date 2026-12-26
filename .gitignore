@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+dist/
+data/
+.pgdata/
+pgdata/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+apps/server/drizzle/meta/_journal.json.bak
+services/ml/.venv/
+services/ml/**/__pycache__/
+.pytest_cache/
+services/ml/*.egg-info/

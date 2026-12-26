@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: livetrader
+      POSTGRES_PASSWORD: livetrader
+      POSTGRES_DB: livetrader
+    volumes:
+      - livetrader_pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U livetrader -d livetrader"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  server:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Inside the container the server listens on all interfaces, but the published port is bound to 127.0.0.1 only.
+      HOST: 0.0.0.0
+      PORT: 4310
+      APP_TIMEZONE: ${APP_TIMEZONE:-America/New_York}
+      MARKET_DATA_PROVIDER: ${MARKET_DATA_PROVIDER:-demo}
+      ALPACA_ENDPOINT: ${ALPACA_ENDPOINT:-https://paper-api.alpaca.markets/v2}
+      ALPACA_DATA_ENDPOINT: ${ALPACA_DATA_ENDPOINT:-https://data.alpaca.markets}
+      ALPACA_API_KEY: ${ALPACA_API_KEY:-}
+      ALPACA_API_SECRET: ${ALPACA_API_SECRET:-}
+      DATABASE_URL: postgres://livetrader:livetrader@postgres:5432/livetrader
+      FORECAST_ENABLED: ${FORECAST_ENABLED:-true}
+      FORECAST_INTRABAR_ENABLED: ${FORECAST_INTRABAR_ENABLED:-false}
+      FORECAST_MODEL_MODE: ${FORECAST_MODEL_MODE:-baseline}
+      ML_SERVICE_URL: http://ml:8010
+      ML_TIMEOUT_MS: ${ML_TIMEOUT_MS:-800}
+      DEMO_SEED: ${DEMO_SEED:-42}
+      DEFAULT_INSTRUMENT: ${DEFAULT_INSTRUMENT:-us_equity:SPY}
+      DEFAULT_WATCHLIST: ${DEFAULT_WATCHLIST:-us_equity:SPY,us_equity:QQQ,crypto_spot:BTC-USD}
+      DISABLE_WS_ORIGIN_CHECK: "false"
+    ports:
+      - "127.0.0.1:4310:4310"
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:4310/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  ml:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.ml
+    restart: unless-stopped
+    environment:
+      ML_MODEL_DIR: /app/artifacts
+    volumes:
+      - ./docs/model-cards/artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8010:8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8010/health', timeout=3).status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  livetrader_pgdata:

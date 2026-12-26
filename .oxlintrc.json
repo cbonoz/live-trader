@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "unicorn/no-new-array": "off",
+    "unicorn/no-useless-fallback-in-spread": "off",
+    "eslint/no-unused-private-class-members": "off",
+    "eslint/no-unused-vars": "warn"
+  }
+}

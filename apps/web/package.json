@@ -1,0 +1,36 @@
+{
+  "name": "@livetrader/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:e2e": "bun run build && playwright test"
+  },
+  "dependencies": {
+    "@livetrader/contracts": "workspace:*",
+    "@livetrader/forecast-narrative": "workspace:*",
+    "@livetrader/indicators": "workspace:*",
+    "@tanstack/react-query": "^5.108.10",
+    "lightweight-charts": "^5.4.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zustand": "^5.1.1",
+    "@livetrader/chart": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}
