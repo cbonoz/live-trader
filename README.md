@@ -2,7 +2,7 @@
 
 A personal, single-owner, local-first active-trading **research workbench**: real-time charting, 24 deterministic indicators, probabilistic short-horizon forecasts with a deterministic “READ” narrative, deep deterministic analysis, Chart Recap replay with what-if analysis, and server-side alerts.
 
-> **Boundary (analysis-only):** decision-support, charting, forecasting, and replay analysis only. **No broker connection, order placement, or trading simulation exists** — paper trading was explicitly removed to focus on forecast and analysis quality. Forecasts are probabilistic, experimental, and can be wrong. **Not investment advice.** Personal research tool.
+> **Boundary (analysis-only):** decision-support, charting, forecasting, and replay analysis only. **No broker connection, order placement, or trading simulation. Not investment advice.** Personal research tool.
 
 ![Live focus view](docs/screenshots/live-focus.png)
 
